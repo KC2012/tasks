@@ -1,0 +1,1 @@
+The supplied supabase.js browser bundle is @supabase/supabase-js 2.105.4, copied unchanged from the user's Property Operations Tracker dependency installation. Supabase JS is MIT licensed. Upstream source and license: https://github.com/supabase/supabase-js. The bundled distribution includes its upstream notices where provided.
