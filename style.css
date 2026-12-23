@@ -73,3 +73,66 @@
 /* v0.5.2: property identity horizontal, priority vertical. */
 .ops-workspace .property-heading,.ops-workspace.density-dense .property-heading{border-left:0;border-top:3px solid var(--property-color,var(--line));}
 .unit-board .gridproperty:not(.unlocated-grid){border-top:3px solid var(--property-color,var(--line));padding-top:6px}
+
+/* v0.5.3: width-safe phone layout and photo actions */
+html{min-width:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#app{min-width:0;max-width:100%}
+.ops-workspace,.employee,.stack,.sheetbody,.sheetfoot,.label,.notice-list,.pending-feed,.agency-area,.login{grid-template-columns:minmax(0,1fr)}
+.ops-workspace>*,.employee>*,.stack>*,.sheetbody>*,.sheetfoot>*,.label>*,.notice-list>*,.pending-feed>*,.agency-area>*{min-width:0;max-width:100%}
+.ops-toolbar,.ops-stats,.ops-filters,.seg,.row,.header{min-width:0;max-width:100%}
+.ops-toolbar .seg{flex-wrap:wrap;max-width:100%}
+button,input,select,textarea{max-width:100%;min-width:0}
+input,textarea,select{min-width:0}
+.meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+.meta>*{min-width:0}
+.gridproperty .row{flex-wrap:wrap}
+.attachment-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.attachment-row:last-child{border-bottom:0;padding-bottom:0}
+.attachment-row .small{flex:1 1 110px;min-width:0}
+.attachment-actions,.photo-controls{display:flex;gap:6px;flex-wrap:wrap;max-width:100%}
+.attachment-actions button{min-height:40px}
+.photooverlay{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.photooverlay img{min-width:0;max-height:calc(100dvh - 100px)}
+.photo-controls{justify-content:center}
+.photo-controls button{min-height:44px;background:var(--surface)}
+@media(max-width:800px){
+ .bar{padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));gap:6px}
+ .brand{min-width:0;gap:6px;white-space:normal;flex-wrap:wrap;line-height:1.12}
+ .brand .mark{flex:none;width:32px;height:32px}
+ .brand .small{font-size:11px}
+ .bar .right{flex:none;gap:5px}
+ .bar .username{display:none}
+ .ops-workspace{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+ .ops-toolbar{gap:6px}
+ .ops-toolbar .seg{flex:1 1 100%;width:100%;padding:3px;gap:2px}
+ .ops-toolbar .seg button{flex:1 1 auto;padding:6px 8px;min-height:36px;font-size:13px;white-space:normal}
+ .ops-toolbar>.primary{margin-left:auto}
+ .ops-stats>button{flex:1 1 42%;padding:7px 8px}
+ .ops-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:6px}
+ .ops-filters input{grid-column:1/-1;order:0;min-width:0;width:100%}
+ .ops-filters select{min-width:0;max-width:100%;width:100%;padding:9px 8px}
+ .sheet{min-width:0;width:100%;height:100dvh;max-height:100dvh}
+ .sheetbody{min-height:0;min-width:0;overflow-x:hidden}
+ .sheethead,.sheetfoot{flex-shrink:0}
+ .sheetfoot .row{flex-wrap:wrap}
+ .sheetfoot .row button{flex:1 1 120px;min-width:0}
+ .sheetbody .row,.request .row,.notice-list .row{flex-wrap:wrap}
+ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:16px}
+ .demo select{max-width:100%;width:auto;min-width:0}
+ .employee .header>div{min-width:0}
+ .employee .header .primary{flex-shrink:0}
+ .employee .compacttask .loc,.ops-workspace .row-location{overflow-wrap:anywhere}
+ .ops-workspace .row-owner{max-width:24vw;white-space:normal;overflow-wrap:anywhere}
+ .ops-workspace .row-state .pill{max-width:22vw;white-space:normal;overflow-wrap:anywhere}
+ .sheetbody .taskcard small,.employee .taskcard small{max-width:94px;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ .brand .small{display:none}
+ .ops-toolbar .seg button{padding:6px 5px;font-size:12px}
+ .ops-filters{grid-template-columns:minmax(0,1fr)}
+ .ops-workspace .ops-task{grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ .ops-workspace .row-state{grid-column:2;grid-row:2}
+ .ops-workspace .ops-task .grow{grid-row:1/span 2}
+ .employee.dense{padding-left:9px;padding-right:9px}
+}
