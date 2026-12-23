@@ -136,3 +136,14 @@ input,textarea,select{min-width:0}
  .ops-workspace .ops-task .grow{grid-row:1/span 2}
  .employee.dense{padding-left:9px;padding-right:9px}
 }
+
+/* v0.5.5: constrain nested grids to the actual workspace width. */
+.unit-board,.unit-board .gridproperty,.unit-board .unitgrid{min-width:0;width:100%;max-width:100%}
+.unit-board .gridproperty{grid-template-columns:minmax(0,1fr)}
+.unit-board .gridproperty .row>*{min-width:0;overflow-wrap:anywhere}
+.unit-board .unitcell strong,.unit-board .unitcell small{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.unit-board .alpha-grid .unitgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,76px),98px));max-width:1450px}
+@media(max-width:800px){
+ .unit-board{grid-template-columns:minmax(0,1fr);gap:13px}
+ .unit-board .unitgrid,.unit-board .alpha-grid .unitgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,67px),1fr));max-width:100%}
+}
